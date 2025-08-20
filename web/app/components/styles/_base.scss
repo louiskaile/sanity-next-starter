@@ -31,33 +31,9 @@ body {
     color 0.3s ease;
 }
 
-main {
-  flex: 1;
-  background: var(--bg-color, #f5efe5);
-  position: relative;
-  z-index: 10; /* Higher z-index than footer */
-  //min-height: 100vh; /* Ensures content takes at least full viewport height */
-  // margin-bottom: 640px; /* This should be at least the height of your footer */
-  padding: 115px 0 0;
-
-  // @include breakpoint(medium) {
-  //   margin-bottom: 449px; /* This should be at least the height of your footer */
-  // }
-
-  @include breakpoint(medium) {
-    padding: 200px 0 0 0;
-  }
-}
-
 // h1, h2, h3, h4, h5, h6 {
 //   font-family: var(--font-lelo, 'And Suisse'), sans-serif;
 // }
-
-.site-wrapper {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-}
 
 footer {
   margin-top: auto;

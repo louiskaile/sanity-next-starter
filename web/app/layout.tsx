@@ -2,7 +2,6 @@ import "./globals.scss";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { draftMode } from "next/headers";
 import { VisualEditing, toPlainText } from "next-sanity";
 import { Toaster } from "sonner";
@@ -61,7 +60,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
-        <section className="min-h-screen pt-24">
+        <section className="site-wrapper">
+          
           {/* The <Toaster> component is responsible for rendering toast notifications used in /app/client-utils.ts and /app/components/DraftModeToast.tsx */}
           <Toaster />
           {isDraftMode && (
