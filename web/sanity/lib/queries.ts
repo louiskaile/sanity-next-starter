@@ -20,6 +20,56 @@ const linkReference = /* groq */ `
   }
 `;
 
+export const homePageQuery = defineQuery(`*[_type == "homePage"][0]{
+  _id,
+  title,
+  hero{
+    headline,
+    subtitle,
+    image{
+      asset->{
+        _id,
+        url
+      },
+      alt,
+      hotspot
+    }
+  },
+  pageBuilder[]{
+    _type,
+    _key,
+    _type == "infoSection" => {
+      title,
+      content,
+      image{
+        asset->{
+          _id,
+          url
+        },
+        alt,
+        hotspot
+      }
+    },
+    _type == "callToAction" => {
+      title,
+      content,
+      button{
+        text,
+        ${linkReference}
+      }
+    }
+  },
+  seo{
+    metaDescription,
+    ogImage{
+      asset->{
+        _id,
+        url
+      }
+    }
+  }
+}`);
+
 const linkFields = /* groq */ `
   link {
       ...,
