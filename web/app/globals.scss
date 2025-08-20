@@ -1,4 +1,7 @@
-@import "tailwindcss";
+// @use './shared' as *;
+@use "./components/styles/shared" as *;
+
+@use "tailwindcss";
 
 @plugin "@tailwindcss/typography";
 
@@ -13,7 +16,7 @@
   --color-framework: #000;
   --color-black: #0b0b0b;
   --color-white: #fff;
-  --color-brand: #f50;
+  --color-brand: #000;
   --color-blue: #0052ff;
   --color-yellow: #cdea19;
   --color-gray-50: #f6f6f8;
