@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { VisualEditing, toPlainText } from "next-sanity";
 import { Toaster } from "sonner";
+import BodyClassUpdater from "@/app/components/BodyClassUpdater";
 
 import DraftModeToast from "@/app/components/DraftModeToast";
 import Footer from "@/app/components/Footer";
@@ -60,6 +61,8 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
+        <BodyClassUpdater />
+
         <section className="site-wrapper">
           
           {/* The <Toaster> component is responsible for rendering toast notifications used in /app/client-utils.ts and /app/components/DraftModeToast.tsx */}
