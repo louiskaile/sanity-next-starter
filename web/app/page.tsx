@@ -23,9 +23,6 @@ export default async function Page() {
               <div className="relative min-h-[40vh] mx-auto max-w-2xl pt-10 xl:pt-20 pb-30 space-y-6 lg:max-w-4xl lg:px-12 flex flex-col items-center justify-center">
                 <div className="flex flex-col gap-4 items-center">
 
-
-
-
               <div className="flex flex-col gap-4 items-center">
                 <div className="text-md leading-6 prose uppercase py-1 px-3 bg-white font-mono italic">
                   StudioSmall Starter Boilerplate
@@ -46,9 +43,6 @@ export default async function Page() {
                   </Link>
                 </h3>
               </div>
-
-
-
 
                   {homePage.hero.headline && (
                     <h1 className="text-5xl sm:text-4xl md:text-7xl lg:text-5xl font-bold tracking-tighter text-black text-center">
