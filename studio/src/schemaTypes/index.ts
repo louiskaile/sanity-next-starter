@@ -1,6 +1,7 @@
 import {person} from './documents/person'
 import {page} from './documents/page'
 import {post} from './documents/post'
+import {navigation} from './documents/navigation'
 import {callToAction} from './objects/callToAction'
 import {infoSection} from './objects/infoSection'
 import {settings} from './singletons/settings'
@@ -15,6 +16,7 @@ export const schemaTypes = [
   settings,
   homePage,
   // Documents
+  navigation,
   page,
   post,
   person,

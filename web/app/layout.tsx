@@ -13,7 +13,7 @@ import Header from "@/app/components/Header";
 import PageTransition from "@/app/components/PageTransition";
 import * as demo from "@/sanity/lib/demo";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
-import { settingsQuery } from "@/sanity/lib/queries";
+import { settingsQuery, navigationQuery } from "@/sanity/lib/queries";
 import { resolveOpenGraphImage } from "@/sanity/lib/utils";
 import { handleError } from "./client-utils";
 
@@ -58,6 +58,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const { isEnabled: isDraftMode } = await draftMode();
+  const { data: navigation } = await sanityFetch({ query: navigationQuery });
 
   return (
     <html lang="en">
@@ -65,7 +66,7 @@ export default async function RootLayout({
         <BodyClassUpdater />
 
         <section className="site-wrapper">
-          
+
           {/* The <Toaster> component is responsible for rendering toast notifications used in /app/client-utils.ts and /app/components/DraftModeToast.tsx */}
           <Toaster />
           {isDraftMode && (
@@ -77,7 +78,7 @@ export default async function RootLayout({
           )}
           {/* The <SanityLive> component is responsible for making all sanityFetch calls in your application live, so should always be rendered. */}
           <SanityLive onError={handleError} />
-          <Header />
+          <Header navigation={navigation} />
           <main className="">
             <PageTransition>{children}</PageTransition>
           </main>

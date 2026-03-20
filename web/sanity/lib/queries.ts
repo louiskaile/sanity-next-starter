@@ -145,3 +145,34 @@ export const pagesSlugs = defineQuery(`
   *[_type == "page" && defined(slug.current)]
   {"slug": slug.current}
 `);
+
+export const navigationQuery = defineQuery(`*[_type == "navigation" && _id == "navigation"][0]{
+  _id,
+  title,
+  items[]{
+    _key,
+    label,
+    visible,
+    link{
+      _type,
+      linkType,
+      href,
+      openInNewTab,
+      "page": page->slug.current,
+      "post": post->slug.current
+    },
+    submenu[]{
+      _key,
+      label,
+      visible,
+      link{
+        _type,
+        linkType,
+        href,
+        openInNewTab,
+        "page": page->slug.current,
+        "post": post->slug.current
+      }
+    }
+  }
+}`);

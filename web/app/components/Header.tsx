@@ -1,20 +1,46 @@
 "use client"
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 import styles from "./styles/module/header.module.scss";
 import { Logo } from "./Icons";
+import ResolvedLink from "./ResolvedLink";
 
-import Link from "next/link";
+interface NavLink {
+  _type: string;
+  linkType: string;
+  href?: string;
+  openInNewTab?: boolean;
+  page?: string;
+  post?: string;
+}
 
-import { settingsQuery } from "@/sanity/lib/queries";
-// import { sanityFetch } from "@/sanity/lib/live";
+interface SubmenuItem {
+  _key: string;
+  label: string;
+  visible: boolean;
+  link?: NavLink;
+}
 
+interface NavItem {
+  _key: string;
+  label: string;
+  visible: boolean;
+  link?: NavLink;
+  submenu?: SubmenuItem[];
+}
 
-export default function Header() {
+interface NavigationData {
+  items?: NavItem[];
+}
 
+interface HeaderProps {
+  navigation?: NavigationData | null;
+}
+
+export default function Header({ navigation }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
-
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,8 +51,6 @@ export default function Header() {
     };
 
     window.addEventListener("scroll", handleScroll);
-    
-    // Call once to set initial state
     handleScroll();
 
     return () => {
@@ -34,15 +58,16 @@ export default function Header() {
     };
   }, [scrolled]);
 
+  const visibleItems = navigation?.items?.filter((item) => item.visible !== false) ?? [];
+
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.container}>
         <div className={styles.inner}>
           <div className={styles.logo}>
-          <Link href="/">
+            <Link href="/">
               <Logo />
-              {/* {settings?.title || "StudioSmall"} */}
-          </Link>
+            </Link>
           </div>
 
           <nav>
@@ -50,11 +75,17 @@ export default function Header() {
               role="list"
               className="flex items-center gap-4 md:gap-6 leading-5 text-xs sm:text-base tracking-tight font-mono"
             >
-              <li>
-                <Link href="/about" className="hover:underline">
-                  About
-                </Link>
-              </li>
+              {visibleItems.map((item) => (
+                <li key={item._key}>
+                  {item.link ? (
+                    <ResolvedLink link={item.link} className="hover:underline">
+                      {item.label}
+                    </ResolvedLink>
+                  ) : (
+                    <span>{item.label}</span>
+                  )}
+                </li>
+              ))}
             </ul>
           </nav>
         </div>
