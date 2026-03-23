@@ -20,10 +20,11 @@ export default function SiteCredit() {
 
   useEffect(() => {
     const el = ref.current
-    if (!el || !el.parentNode) return
+    if (!el) return
+    const parent = el.parentNode
+    if (!parent || !parent.contains(el)) return
     const comment = document.createComment(CREDIT)
-    el.parentNode.insertBefore(comment, el)
-    el.remove()
+    parent.insertBefore(comment, el)
 
     if (process.env.NODE_ENV === 'production') {
       console.log(
