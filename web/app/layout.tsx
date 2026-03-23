@@ -6,6 +6,7 @@ import { draftMode } from "next/headers";
 import { VisualEditing, toPlainText } from "next-sanity";
 import { Toaster } from "sonner";
 import BodyClassUpdater from "@/app/components/BodyClassUpdater";
+import SiteCredit from "@/app/components/SiteCredit";
 
 import DraftModeToast from "@/app/components/DraftModeToast";
 import Footer from "@/app/components/Footer";
@@ -63,6 +64,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
+        <SiteCredit />
         <BodyClassUpdater />
 
         <section className="site-wrapper">

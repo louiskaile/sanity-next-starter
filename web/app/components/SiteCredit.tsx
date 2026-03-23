@@ -1,0 +1,34 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
+const CREDIT = `
+  Site developed by
+   ____  _             _ _      ____                  _ _
+  / ___|| |_ _   _  __| (_) ___/ ___| _ __ ___   __ _| | |
+  \\___ \\| __| | | |/ _\` | |/ _ \\___ \\| '_ \` _ \\ / _\` | | |
+   ___) | |_| |_| | (_| | | (_) |__) | | | | | | (_| | | |
+  |____/ \\__|\\__,_|\\__,_|_|\\___/____/|_| |_| |_|\\__,_|_|_|
+
+  https://studiosmall.com
+  info@studiosmall.com
+`
+
+export default function SiteCredit() {
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !el.parentNode) return
+    const comment = document.createComment(CREDIT)
+    el.parentNode.insertBefore(comment, el)
+    el.remove()
+
+    console.log(
+      '%c💾 Site developed by studiosmall.com',
+      'color: #fff; background: #000; font-size: 12px; font-weight: bold; padding: 6px 12px; border-radius: 4px;',
+    )
+  }, [])
+
+  return <span ref={ref} style={{ display: 'none' }} aria-hidden="true" />
+}
