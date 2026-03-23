@@ -11,6 +11,7 @@ const CREDIT = `
   |____/ \\__|\\__,_|\\__,_|_|\\___/____/|_| |_| |_|\\__,_|_|_|
 
   https://studiosmall.com
+  
   info@studiosmall.com
 `
 
@@ -24,10 +25,12 @@ export default function SiteCredit() {
     el.parentNode.insertBefore(comment, el)
     el.remove()
 
-    console.log(
-      '%c💾 Site developed by studiosmall.com',
-      'color: #fff; background: #000; font-size: 12px; font-weight: bold; padding: 6px 12px; border-radius: 4px;',
-    )
+    if (process.env.NODE_ENV === 'production') {
+      console.log(
+        '%c💾 Site developed by studiosmall.com',
+        'color: #000; background: #4CFF3C; font-size: 11px; font-weight: bold; padding: 5px 30px; border-radius: 6px;',
+      )
+    }
   }, [])
 
   return <span ref={ref} style={{ display: 'none' }} aria-hidden="true" />
